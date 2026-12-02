@@ -5,6 +5,13 @@ All notable changes to **C-SPAM** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.6] - 2026-12-02
+
+### Fixed
+- **Console window stacking / foregrounding:** Lowered `CSPAMMainFrame` from `HIGH` to `MEDIUM` strata and enabled `SetToplevel(true)` so clicking another WoW window (such as the Auction House, Bags, or Character frame) brings it to the front instead of staying stuck behind C-SPAM.
+
+---
+
 ## [1.10.5] - 2026-12-01
 
 ### Changed

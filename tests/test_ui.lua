@@ -82,7 +82,10 @@ local function mockFrame(frameType, name, parent, template)
     function f:EnableMouse(b) end
     function f:EnableMouseWheel(b) end
     function f:RegisterForDrag(...) end
-    function f:SetFrameStrata(s) end
+    function f:SetFrameStrata(s) self._strata = s end
+    function f:GetFrameStrata() return self._strata end
+    function f:SetToplevel(b) self._toplevel = b and true or false end
+    function f:IsToplevel() return self._toplevel and true or false end
     function f:SetClampedToScreen(b) end
     function f:SetMovable(b) end
     function f:SetChecked(b) self._checked = b end
@@ -334,5 +337,10 @@ hb:GetScript("OnDragStop")(hb)
 assert(mf._moving == false, "mainFrame should stop moving after headerBar OnDragStop!")
 assert(CSPAM.db.windowPosition.x == 250 and CSPAM.db.windowPosition.y == -150, "Header bar drag should update windowPosition!")
 print("  -> Window dragging and persistence tests passed!")
+
+print("Testing Window Strata & Foreground Stacking...")
+assert(mf:GetFrameStrata() == "MEDIUM", "CSPAMMainFrame must use MEDIUM strata so other windows can foreground over it, got " .. tostring(mf:GetFrameStrata()))
+assert(mf:IsToplevel() == true, "CSPAMMainFrame must enable SetToplevel(true) for click-to-foreground stacking!")
+print("  -> Window strata & toplevel tests passed!")
 
 print("ALL UI TESTS PASSED!")

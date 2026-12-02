@@ -396,7 +396,10 @@ function UI:Init()
     mainFrame:SetScript("OnShow", function()
         if activeTab == 3 then StartAgeTicker() end
     end)
-    mainFrame:SetFrameStrata("HIGH")
+    mainFrame:SetFrameStrata("MEDIUM")
+    if mainFrame.SetToplevel then
+        mainFrame:SetToplevel(true)
+    end
     mainFrame:SetClampedToScreen(true)
     CreateElvBackdrop(mainFrame, C_BG_DARK, { 0, 0, 0, 1 }, true)
     tinsert(UISpecialFrames, "CSPAMMainFrame")
