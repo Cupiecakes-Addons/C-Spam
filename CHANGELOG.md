@@ -5,6 +5,16 @@ All notable changes to **C-SPAM** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.7] - 2026-12-06
+
+### Fixed
+- **Duskwood `Nightwatch` / `Nightwatchmen` false positive (`nsfw`)**: narrowed `twat` from `CONTAINS` to `EXACT` and added `twats` (`EXACT`) so WoW Duskwood lore terms (`Nightwatch`, `Nightwatchmen`) and ordinary words (`saltwater`, `wristwatch`) are no longer intercepted while profanity stays blocked.
+
+### Added
+- **Explicit & NSFW Chat (`nsfw`)**: added `fart`, `farts`, `farted`, and `farting` (`EXACT` only, so `farther`/`farthest` pass) alongside existing `poop`/`pee`/`shart` rules.
+
+---
+
 ## [1.10.6] - 2026-12-02
 
 ### Fixed
