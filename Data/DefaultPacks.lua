@@ -2305,7 +2305,10 @@ CSPAM.Packs = {
             { text = "knobhead", mode = "CONTAINS" },
             { text = "scumbag", mode = "CONTAINS" },
             { text = "skank", mode = "CONTAINS" },
-            { text = "twat", mode = "CONTAINS" },
+            -- Whole-word only: CONTAINS matches WoW's "Nightwatch"/"Nightwatchmen"
+            -- (Duskwood) as well as "saltwater" and "wristwatch".
+            { text = "twat", mode = "EXACT" },
+            { text = "twats", mode = "EXACT" },
             { text = "arsehole", mode = "CONTAINS" },
             { text = "hentai", mode = "CONTAINS" },
             { text = "futanari", mode = "CONTAINS" },
@@ -2589,6 +2592,10 @@ CSPAM.Packs = {
             { text = "poop", mode = "EXACT" },
             { text = "pooped", mode = "EXACT" },
             { text = "pooping", mode = "EXACT" },
+            { text = "fart", mode = "EXACT" },
+            { text = "farts", mode = "EXACT" },
+            { text = "farted", mode = "EXACT" },
+            { text = "farting", mode = "EXACT" },
             { text = "shart", mode = "EXACT" },
             { text = "sharted", mode = "EXACT" },
             { text = "sharting", mode = "EXACT" },

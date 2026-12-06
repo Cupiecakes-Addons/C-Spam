@@ -455,6 +455,22 @@ check("18+ RP-Friendly guild ad, 'war crimes' lore joke, and 'unsub' pass",
     and eval("All this talk of war crimes reminds me of a certain windrunner").shouldFilter == false
     and eval("what made you decide to unsub from retail").shouldFilter == false)
 
+-- Weekly chat-log review (v1.10.7): 'twat' narrowed to EXACT to protect WoW
+-- Duskwood Nightwatch/Nightwatchmen lore; toilet-humor 'fart' family added
+check("'twat' and 'twats' still fire (EXACT)",
+    eval("stop acting like a twat").shouldFilter == true
+    and eval("bunch of twats in general").shouldFilter == true)
+check("'Nightwatch' / 'Nightwatchmen' / 'saltwater' pass ('twat' is EXACT)",
+    eval("the Nightwatchmen guard Duskwood with saltwater flasks").shouldFilter == false
+    and eval("meet the Nightwatch near Darkshire").shouldFilter == false)
+check("'fart' / 'farts' / 'farted' / 'farting' fire in nsfw",
+    eval("stop the fart rp in trade").category == CSPAM.Packs.nsfw.name
+    and eval("gross farts spam").category == CSPAM.Packs.nsfw.name
+    and eval("someone farted in the inn").category == CSPAM.Packs.nsfw.name
+    and eval("stop farting around in chat").category == CSPAM.Packs.nsfw.name)
+check("'farther' / 'farthest' pass ('fart' is EXACT)",
+    eval("run farther to the farthest camp").shouldFilter == false)
+
 -- Leet decoding also rewrites 'v' -> 'u', so rules containing a 'v' carry a
 -- decoded twin; without it, leet anywhere in the message hid them
 check("leet 'p0wer leveling' fires (rule contains a 'v')", eval("WTS p0wer leveling 1-80").shouldFilter == true)
