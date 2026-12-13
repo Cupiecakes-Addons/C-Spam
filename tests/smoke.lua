@@ -471,6 +471,29 @@ check("'fart' / 'farts' / 'farted' / 'farting' fire in nsfw",
 check("'farther' / 'farthest' pass ('fart' is EXACT)",
     eval("run farther to the farthest camp").shouldFilter == false)
 
+-- Weekly chat-log review (v1.10.8): drop bare 'destiny' (Classic/Forever epic
+-- sword [Destiny]) and 'sht' (WoW Forever Shaper's Terrace LFG shorthand); add
+-- 'knotting', toe-fetish phrases, and 'bmi max*' weight-shaming phrases
+check("epic sword [Destiny] Trade listing passes ('destiny' removed)",
+    eval("WTS |cnIQ4:|Hitem:647::::::::60:::::::::|h[Destiny]|h|r 400g pst").shouldFilter == false
+    and eval("SELLING Destiny cheaper than AH").shouldFilter == false)
+check("Shaper's Terrace 'ShT' LFG shorthand passes ('sht' removed)",
+    eval("LF2M DPS for ShT quick run").shouldFilter == false)
+check("'knotting' fires in nsfw while 'knot'/'knots' pass",
+    eval("stop talking about knotting in general").category == CSPAM.Packs.nsfw.name
+    and eval("talk to Knot Thimblejack in Dire Maul for the pattern").shouldFilter == false
+    and eval("tie two knots on the rope").shouldFilter == false)
+check("toe-fetish phrases fire in nsfw while ordinary 'toes' passes",
+    eval("no toe sucking talk in trade").category == CSPAM.Packs.nsfw.name
+    and eval("weird suck toes spam").category == CSPAM.Packs.nsfw.name
+    and eval("claims he sucks on toes").category == CSPAM.Packs.nsfw.name
+    and eval("keep on your toes for the cleave mechanic").shouldFilter == false)
+check("'bmi max*' weight-shaming phrases fire in toxicity",
+    eval("bunch of bmi maxers in trade").category == CSPAM.Packs.toxicity.name
+    and eval("stop calling people a bmi maxer").category == CSPAM.Packs.toxicity.name
+    and eval("bmi maxing trend again").category == CSPAM.Packs.toxicity.name
+    and eval("bmi maxxing spam").category == CSPAM.Packs.toxicity.name)
+
 -- Leet decoding also rewrites 'v' -> 'u', so rules containing a 'v' carry a
 -- decoded twin; without it, leet anywhere in the message hid them
 check("leet 'p0wer leveling' fires (rule contains a 'v')", eval("WTS p0wer leveling 1-80").shouldFilter == true)

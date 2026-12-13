@@ -146,9 +146,7 @@ CSPAM.Packs = {
             { text = "hasan", mode = "EXACT" },
             { text = "hasanabi", mode = "EXACT" },
             { text = "hasan piker", mode = "PHRASE" },
-            -- Whole-word only, but the game "Destiny 2" is the same word and
-            -- will be intercepted too
-            { text = "destiny", mode = "EXACT" },
+            -- No bare "destiny": classic epic 2H sword [Destiny] (item 647) in Trade.
             { text = "adin ross", mode = "PHRASE" },
             { text = "xqc", mode = "EXACT" },
             { text = "xqcow", mode = "EXACT" },
@@ -2077,6 +2075,10 @@ CSPAM.Packs = {
             { text = "fatass", mode = "EXACT" },
             { text = "fatasses", mode = "EXACT" },
             { text = "lardass", mode = "EXACT" },
+            { text = "bmi maxer", mode = "PHRASE" },
+            { text = "bmi maxers", mode = "PHRASE" },
+            { text = "bmi maxing", mode = "PHRASE" },
+            { text = "bmi maxxing", mode = "PHRASE" },
             { text = "manchildren", mode = "EXACT" },
             { text = "man child", mode = "PHRASE" },
             { text = "hardstuck", mode = "EXACT" },
@@ -2487,6 +2489,9 @@ CSPAM.Packs = {
             { text = "foot fetish", mode = "PHRASE" },
             { text = "feet pics", mode = "PHRASE" },
             { text = "foot pics", mode = "PHRASE" },
+            { text = "toe sucking", mode = "PHRASE" },
+            { text = "suck toes", mode = "PHRASE" },
+            { text = "sucks on toes", mode = "PHRASE" },
             { text = "medical fetish", mode = "PHRASE" },
             { text = "breath play", mode = "PHRASE" },
             { text = "impact play", mode = "PHRASE" },
@@ -2549,7 +2554,7 @@ CSPAM.Packs = {
             { text = "muthafuka", mode = "EXACT" },
             { text = "shite", mode = "EXACT" },
             { text = "shites", mode = "EXACT" },
-            { text = "sht", mode = "EXACT" },
+            -- No bare "sht": Shaper's Terrace dungeon shorthand (ShT) in WoW Forever LFG.
             { text = "bich", mode = "EXACT" },
             { text = "biches", mode = "EXACT" },
             { text = "btch", mode = "EXACT" },
@@ -2703,6 +2708,8 @@ CSPAM.Packs = {
             { text = "yiff", mode = "EXACT" },
             { text = "yiffing", mode = "EXACT" },
             { text = "yiffed", mode = "EXACT" },
+            -- No bare "knot"/"knots": Knot Thimblejack (Dire Maul) and ordinary English.
+            { text = "knotting", mode = "EXACT" },
             { text = "e621", mode = "EXACT" },
             { text = "bad dragon", mode = "PHRASE" },
             { text = "orgasm", mode = "EXACT" },
