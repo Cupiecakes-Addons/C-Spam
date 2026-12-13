@@ -5,6 +5,18 @@ All notable changes to **C-SPAM** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.8] - 2026-12-13
+
+### Fixed
+- **Epic sword `[Destiny]` false positive (`politics`)**: removed bare `destiny` (`EXACT`), which intercepted legitimate Classic/Forever Trade listings for the epic two-handed sword `[Destiny]` (item 647).
+- **Shaper's Terrace `ShT` false positive (`nsfw`)**: removed bare `sht` (`EXACT`), which collided with WoW Forever's Shaper's Terrace LFG shorthand (`ShT`). Core profanity rules (`shit`, `sh1t`, `shyt`, `shite`) remain active.
+
+### Added
+- **Explicit & NSFW Chat (`nsfw`)**: added `knotting` (`EXACT`, leaving `knot`/`knots` allowed for lore and ordinary English) and toe-fetish phrases (`toe sucking`, `suck toes`, `sucks on toes`, `PHRASE`).
+- **Toxicity, Harassment & Hostile Slurs (`toxicity`)**: added `bmi maxer`, `bmi maxers`, `bmi maxing`, and `bmi maxxing` (`PHRASE`) alongside existing weight-shaming rules.
+
+---
+
 ## [1.10.7] - 2026-12-06
 
 ### Fixed
