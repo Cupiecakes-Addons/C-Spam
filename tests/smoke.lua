@@ -230,7 +230,6 @@ check("phrase 'pride month' fires", eval("happy pride month everyone").shouldFil
 check("phrase 'gender identity' fires", eval("discussing gender identity").shouldFilter == true)
 check("'non-binary' fires via phrase", eval("identifies as non-binary").shouldFilter == true)
 check("'femboy' fires", eval("what a cute femboy").shouldFilter == true)
-check("'twink' fires", eval("blood elf twink guild").shouldFilter == true)
 check("'ladyboy' fires", eval("ladyboy stream tonight").shouldFilter == true)
 check("'shemale' fires", eval("watching shemale stuff").shouldFilter == true)
 check("'crossdresser' fires", eval("he is a crossdresser").shouldFilter == true)
@@ -493,6 +492,14 @@ check("'bmi max*' weight-shaming phrases fire in toxicity",
     and eval("stop calling people a bmi maxer").category == CSPAM.Packs.toxicity.name
     and eval("bmi maxing trend again").category == CSPAM.Packs.toxicity.name
     and eval("bmi maxxing spam").category == CSPAM.Packs.toxicity.name)
+
+-- Weekly chat-log review (v1.10.9): drop 'twink'/'twinks' (core WoW vocabulary
+-- for level-locked PvP characters) and add 'fromunda' gross-out slang in nsfw
+check("WoW PvP 'twink'/'twinks' vocabulary passes ('twink'/'twinks' removed)",
+    eval("gearing a level 19 rogue twink for battlegrounds").shouldFilter == false
+    and eval("selling enchants for low-level twinks in trade").shouldFilter == false)
+check("'fromunda' fires in nsfw",
+    eval("bad fromunda cheese joke in trade").category == CSPAM.Packs.nsfw.name)
 
 -- Leet decoding also rewrites 'v' -> 'u', so rules containing a 'v' carry a
 -- decoded twin; without it, leet anywhere in the message hid them

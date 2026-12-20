@@ -1195,8 +1195,7 @@ CSPAM.Packs = {
             { text = "transwomen", mode = "EXACT" },
             { text = "transman", mode = "EXACT" },
             { text = "transmen", mode = "EXACT" },
-            { text = "twink", mode = "EXACT" },
-            { text = "twinks", mode = "EXACT" },
+            -- No "twink"/"twinks": core WoW vocabulary for level-locked PvP characters.
             { text = "tomgirl", mode = "EXACT" },
             { text = "tomgirls", mode = "EXACT" },
             { text = "crossdresser", mode = "EXACT" },
@@ -2807,6 +2806,7 @@ CSPAM.Packs = {
             { text = "groin", mode = "EXACT" },
             { text = "gooch", mode = "EXACT" },
             { text = "grundle", mode = "EXACT" },
+            { text = "fromunda", mode = "EXACT" },
             { text = "smut", mode = "EXACT" },
             { text = "smutty", mode = "EXACT" },
             { text = "kinkshame", mode = "EXACT" },
