@@ -5,6 +5,16 @@ All notable changes to **C-SPAM** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.9] - 2026-12-20
+
+### Fixed
+- **WoW PvP `twink` / `twinks` false positive (`sexuality`)**: removed `twink` and `twinks` (`EXACT`), which intercepted legitimate Trade-chat discussion of level-locked low-level PvP characters and gear markets.
+
+### Added
+- **Explicit & NSFW Chat (`nsfw`)**: added `fromunda` (`EXACT`) alongside existing gross-out slang rules.
+
+---
+
 ## [1.10.8] - 2026-12-13
 
 ### Fixed
